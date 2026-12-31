@@ -823,3 +823,48 @@ document
   .getElementById("year")
   .textContent =
   new Date().getFullYear();
+
+/* =====================================================
+   LIGHT / DARK MODE
+   The starting theme is set in the <head> of index.html
+===================================================== */
+
+const themeToggle =
+  document.getElementById("themeToggle");
+
+
+function setTheme(theme) {
+
+  document.documentElement.dataset.theme = theme;
+
+  themeToggle.setAttribute(
+    "aria-label",
+    theme === "dark"
+      ? "Switch to light mode"
+      : "Switch to dark mode"
+  );
+
+}
+
+
+setTheme(
+  document.documentElement.dataset.theme || "light"
+);
+
+
+themeToggle.addEventListener("click", () => {
+
+  const theme =
+    document.documentElement.dataset.theme === "dark"
+      ? "light"
+      : "dark";
+
+  setTheme(theme);
+
+  try {
+    localStorage.setItem("theme", theme);
+  } catch (error) {
+    /* Storage is unavailable, so the choice lasts for this visit only */
+  }
+
+});
